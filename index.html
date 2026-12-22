@@ -127,7 +127,7 @@
   <div class="wrap split">
     <div class="split-text">
       <p class="kicker reveal">Selected work</p>
-      <h2 class="h-sec reveal">Ten projects</h2>
+      <h2 class="h-sec reveal">Eleven projects</h2>
       <p class="sec-intro reveal">Each one is written up briefly: what it does, how it works, what it achieved and where to see it. The 3D figure beside each project redraws itself to match.</p>
     </div>
     <div class="fig-slot" aria-hidden="true"></div>
@@ -437,6 +437,38 @@
   </div>
 </article>
 
+<!-- 11 Privacy Guard -->
+<article class="paper" id="privacy-guard" data-shape="guard" data-toc="11 Privacy Guard">
+  <div class="wrap paper-grid">
+    <div class="paper-text reveal">
+      <p class="paper-no">11</p>
+      <h3 class="paper-title">Privacy Guard</h3>
+      <p class="paper-sub">Hides your screen when someone appears behind you on the webcam.</p>
+      <h4 class="h-label">Overview</h4>
+      <p>A Windows tray app that watches the webcam, works out which person in view is the computer's user, and minimizes every window once someone else has stayed in view long enough to be more than a passer-by. It runs entirely on the computer: no camera image is uploaded or saved.</p>
+      <h4 class="h-label">Highlights</h4>
+      <ul class="contrib">
+        <li>YOLO11 nano finds people on an ordinary CPU. A lightweight tracker keeps an ID for each person and takes the largest, most central one as the user.</li>
+        <li>Another person must appear in four checks in a row and for half a second before the screen is hidden, so people walking past are ignored.</li>
+        <li>Built to run all day: the camera reconnects after dropouts, the app can start with Windows, only one copy runs at a time, and Ultralytics' usage analytics are switched off.</li>
+        <li>Unit tests use fakes for the camera, the model and Windows; a further test runs the real model on a photo of two people. GitHub Actions runs them on Windows.</li>
+      </ul>
+      <table class="booktabs results">
+        <caption>Design</caption>
+        <tbody>
+          <tr><th scope="row">Detection</th><td>YOLO11 nano (Ultralytics, PyTorch)</td></tr>
+          <tr><th scope="row">Runs on</th><td>CPU, offline after a one-time 6 MB model download</td></tr>
+          <tr><th scope="row">Action</th><td>Minimizes all windows, then a 5-second cooldown</td></tr>
+          <tr><th scope="row">Interface</th><td>Qt tray icon and settings window</td></tr>
+        </tbody>
+      </table>
+      <p class="stack"><em>Built with</em> Python · Ultralytics YOLO · PyTorch · OpenCV · PySide6 · pytest · GitHub Actions</p>
+      <p class="avail"><a href="https://github.com/Ramim-Siddiqui/privacy-guard" target="_blank" rel="noopener">Source code</a> <span class="muted">(a Windows desktop app; it needs a webcam)</span></p>
+    </div>
+    <div class="fig-slot" aria-hidden="true"></div>
+  </div>
+</article>
+
 <!-- ============================ EXPERIENCE ============================ -->
 <section class="section experience" id="experience" data-shape="helix" data-toc="Experience">
   <div class="wrap paper-grid">
@@ -511,7 +543,7 @@
         <h3 class="index-head">Machine &amp; deep learning</h3>
         <ul>
           <li><span>Graph neural networks</span><i></i><span class="refs"><a href="#gnn">06</a></span></li>
-          <li><span>PyTorch, PyTorch Geometric</span><i></i><span class="refs"><a href="#portraitpass">05</a>, <a href="#gnn">06</a></span></li>
+          <li><span>PyTorch, PyTorch Geometric</span><i></i><span class="refs"><a href="#portraitpass">05</a>, <a href="#gnn">06</a>, <a href="#privacy-guard">11</a></span></li>
           <li><span>TensorFlow, Keras</span><i></i><span class="refs"><a href="#lab">09</a></span></li>
           <li><span>CNN, RNN, LSTM</span><i></i><span class="refs"><a href="#lab">09</a></span></li>
           <li><span>Transformers</span><i></i><span class="refs"><a href="#portraitpass">05</a>, <a href="#lab">09</a>, <a href="#experience">Exp.</a></span></li>
@@ -526,9 +558,10 @@
         <h3 class="index-head">Computer vision</h3>
         <ul>
           <li><span>Face detection and recognition</span><i></i><span class="refs"><a href="#attendance">04</a></span></li>
+          <li><span>YOLO detection and tracking</span><i></i><span class="refs"><a href="#privacy-guard">11</a></span></li>
           <li><span>MediaPipe face and pose</span><i></i><span class="refs"><a href="#portraitpass">05</a></span></li>
           <li><span>Image segmentation</span><i></i><span class="refs"><a href="#portraitpass">05</a>, <a href="#lab">09</a></span></li>
-          <li><span>OpenCV</span><i></i><span class="refs"><a href="#attendance">04</a>, <a href="#portraitpass">05</a></span></li>
+          <li><span>OpenCV</span><i></i><span class="refs"><a href="#attendance">04</a>, <a href="#portraitpass">05</a>, <a href="#privacy-guard">11</a></span></li>
           <li><span>ONNX Runtime</span><i></i><span class="refs"><a href="#attendance">04</a></span></li>
           <li><span>CCTV streams, RTSP</span><i></i><span class="refs"><a href="#attendance">04</a></span></li>
         </ul>
@@ -541,8 +574,8 @@
           <li><span>REST API design</span><i></i><span class="refs"><a href="#voice-agent">01</a>, <a href="#mcq-studio">03</a>, <a href="#portraitpass">05</a>, <a href="#experience">Exp.</a></span></li>
           <li><span>Node.js, Express</span><i></i><span class="refs"><a href="#enrollment">10</a>, <a href="#experience">Exp.</a></span></li>
           <li><span>Playwright browser automation</span><i></i><span class="refs"><a href="#form-filler">07</a></span></li>
-          <li><span>Streamlit</span><i></i><span class="refs"><a href="#mcq-studio">03</a>, <a href="#form-filler">07</a></span></li>
-          <li><span>Desktop apps, Tkinter</span><i></i><span class="refs"><a href="#attendance">04</a></span></li>
+          <li><span>Streamlit</span><i></i><span class="refs"><a href="#mcq-studio">03</a>, <a href="#form-filler">07</a>, <a href="#privacy-guard">11</a></span></li>
+          <li><span>Desktop apps, Tkinter, Qt</span><i></i><span class="refs"><a href="#attendance">04</a>, <a href="#privacy-guard">11</a></span></li>
           <li><span>Laravel integration</span><i></i><span class="refs"><a href="#experience">Exp.</a></span></li>
           <li><span>Postman, OData APIs</span><i></i><span class="refs"><a href="#experience">Exp.</a></span></li>
         </ul>
@@ -566,18 +599,18 @@
         <ul>
           <li><span>Docker, Linux servers</span><i></i><span class="refs"><a href="#mcq-studio">03</a>, <a href="#portraitpass">05</a>, <a href="#experience">Exp.</a></span></li>
           <li><span>MLflow</span><i></i><span class="refs"><a href="#experience">Exp.</a></span></li>
-          <li><span>GitHub Actions</span><i></i><span class="refs"><a href="#crawler">08</a></span></li>
+          <li><span>GitHub Actions</span><i></i><span class="refs"><a href="#crawler">08</a>, <a href="#privacy-guard">11</a></span></li>
           <li><span>Vercel</span><i></i><span class="refs"><a href="#voice-agent">01</a>, <a href="#support-agent">02</a>, <a href="#enrollment">10</a></span></li>
           <li><span>AWS, Google Cloud</span><i></i><span class="refs"><a href="#about">Univ.</a></span></li>
-          <li><span>Automated testing</span><i></i><span class="refs"><a href="#voice-agent">01</a>, <a href="#mcq-studio">03</a></span></li>
-          <li><span>Git, GitHub</span><i></i><span class="refs"><a href="#voice-agent">01–10</a></span></li>
+          <li><span>Automated testing</span><i></i><span class="refs"><a href="#voice-agent">01</a>, <a href="#mcq-studio">03</a>, <a href="#privacy-guard">11</a></span></li>
+          <li><span>Git, GitHub</span><i></i><span class="refs"><a href="#voice-agent">01–11</a></span></li>
           <li><span>Claude Code, Codex</span><i></i><span class="refs"><a href="#experience">Exp.</a></span></li>
         </ul>
       </div>
       <div class="index-group reveal">
         <h3 class="index-head">Languages</h3>
         <ul>
-          <li><span>Python</span><i></i><span class="refs"><a href="#voice-agent">01–09</a></span></li>
+          <li><span>Python</span><i></i><span class="refs"><a href="#voice-agent">01–09</a>, <a href="#privacy-guard">11</a></span></li>
           <li><span>SQL</span><i></i><span class="refs"><a href="#crawler">08</a>, <a href="#experience">Exp.</a></span></li>
           <li><span>JavaScript</span><i></i><span class="refs"><a href="#enrollment">10</a></span></li>
         </ul>

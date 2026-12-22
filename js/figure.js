@@ -406,6 +406,51 @@ const builders = {
     return s.rotate(0.04, -0.26).finish();
   },
 
+  // A webcam's view of a desk: the user up front, someone behind them picked out by a lit
+  // tracking box, and a scan line (in the shader) sweeping down the frame.
+  guard() {
+    const s = new Shape(161), L = -2.7, R = 2.7, B = -1.85, T = 1.85;
+    const row = (y) => Math.min(1, Math.max(0, (T - y) / (T - B)));
+    const frame = () => {
+      const [x, y] = edgePoint(s, L, R, B, T);
+      s.push(x + s.gauss() * 0.01, y + s.gauss() * 0.01, -0.6, { row: row(y) });
+    };
+    for (let k = 0; k < N * 0.18; k++) frame();
+    // Head and shoulders: a head ellipsoid over a half-dome of shoulders.
+    const person = (cx, base, scale, z, share, hot) => {
+      const headY = base + 1.55 * scale, n = N * share;
+      for (let k = 0; k < n * 0.45; k++) {
+        const th = TAU * s.r(), ph = Math.acos(2 * s.r() - 1), y = headY + 0.5 * scale * Math.cos(ph);
+        s.push(cx + 0.4 * scale * Math.sin(ph) * Math.cos(th), y, z + 0.38 * scale * Math.sin(ph) * Math.sin(th), { row: row(y), hot });
+      }
+      for (let k = 0; k < n * 0.55; k++) {
+        const th = TAU * s.r(), ph = Math.acos(s.r()), y = base + 0.95 * scale * Math.cos(ph);
+        s.push(cx + 1.15 * scale * Math.sin(ph) * Math.cos(th), y, z + 0.4 * scale * Math.sin(ph) * Math.sin(th), { row: row(y), hot });
+      }
+    };
+    person(-0.75, B, 1.0, 0.35, 0.45, 0);     // the user, large and close
+    person(1.55, -0.05, 0.5, -0.35, 0.17, 1); // someone behind, small and lit
+    // Tracking boxes drawn as corner brackets: plain for the user, lit for the onlooker.
+    const bracket = (x0, y0, x1, y1, z, share, hot) => {
+      const arm = Math.min(x1 - x0, y1 - y0) * 0.28;
+      for (let k = 0; k < N * share; k++) {
+        const c = Math.floor(s.r() * 4), right = c & 1, top = c & 2, along = s.r() * arm;
+        const cx = right ? x1 : x0, cy = top ? y1 : y0;
+        const [x, y] = s.r() < 0.5 ? [cx + (right ? -along : along), cy] : [cx, cy + (top ? -along : along)];
+        s.push(x + s.gauss() * 0.008, y + s.gauss() * 0.008, z, { row: row(y), hot });
+      }
+    };
+    bracket(-2.05, B + 0.05, 0.55, 0.4, 0.4, 0.06, 0);
+    bracket(0.85, -0.12, 2.25, 1.15, -0.3, 0.07, 1);
+    // The webcam: a small lit lens above the frame.
+    for (let k = 0; k < N * 0.02; k++) {
+      const a = TAU * s.r(), r = 0.1 * Math.sqrt(s.r());
+      s.push(Math.cos(a) * r, T + 0.22 + Math.sin(a) * r, -0.6, { hot: 1, row: -1 });
+    }
+    while (!s.full) frame();
+    return s.rotate(-0.1, 0.3).finish();
+  },
+
   // "Say hello." sampled from Times New Roman on a hidden canvas.
   text() {
     const s = new Shape(121);
@@ -429,9 +474,9 @@ const builders = {
   },
 };
 const SPIN = { sphere: 0.07, galaxy: 0.05, cluster: 0.09, cylinder: 0.12, helix: 0.16 };
-const UNIFORM_FOR = { wave: "uWave", grid: "uScan", lens: "uScan", flow: "uFlow", galaxy: "uTwinkle" };
+const UNIFORM_FOR = { wave: "uWave", grid: "uScan", lens: "uScan", guard: "uScan", flow: "uFlow", galaxy: "uTwinkle" };
 const TILT = { text: 0.03 };
-const HOT = { tree: 1, helix: 1, grid: 0.55, sphere: 0.6, cluster: 0.55, galaxy: 0.7, cylinder: 0.6, text: 0.5, quiz: 0.85, lens: 0.9, bust: 0.85 };
+const HOT = { tree: 1, helix: 1, grid: 0.55, sphere: 0.6, cluster: 0.55, galaxy: 0.7, cylinder: 0.6, text: 0.5, quiz: 0.85, lens: 0.9, bust: 0.85, guard: 0.9 };
 
 /* ------------------------------------------------------------------ */
 /* Renderer                                                            */
